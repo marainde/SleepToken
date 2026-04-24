@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Sleep Token — Discografie</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700;900&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Crimson+Pro:ital,wght@0,200;0,300;1,200&display=swap" rel="stylesheet"/>
+  <style>
+    :root {
+      --black: #020207;
+      --deep: #07060f;
+      --void: #0d0b1a;
+      --gold: #c9a84c;
+      --gold-pale: #e8d5a0;
+      --gold-dim: #6e5a28;
+      --silver: #b8bfcc;
+      --smoke: #3a3650;
+      --text: #d4cfe8;
+      --red: #8b1a1a;
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      background: var(--black);
+      color: var(--text);
+      font-family: 'Cormorant Garamond', serif;
+      overflow-x: hidden;
+      cursor: crosshair;
+    }
+    body::before {
+      content: '';
+      position: fixed; inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+      pointer-events: none; z-index: 999; opacity: 0.5;
+    }
+
+    /* ── NAVBAR ── */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 1.2rem 3rem;
+      background: linear-gradient(180deg, rgba(2,2,7,0.95) 0%, transparent 100%);
+      border-bottom: 1px solid rgba(201,168,76,0.08);
+      backdrop-filter: blur(4px);
+    }
+    nav .logo {
+      font-family: 'Cinzel Decorative', serif; font-size: 1.1rem; font-weight: 700;
+      color: var(--gold); letter-spacing: 0.2em; text-decoration: none;
+    }
+    nav ul { list-style: none; display: flex; gap: 2rem; }
+    nav ul a {
+      font-family: 'Crimson Pro', serif; font-size: 0.85rem; font-weight: 200;
+      letter-spacing: 0.25em; text-transform: uppercase; color: var(--silver);
+      text-decoration: none; transition: color 0.3s;
+    }
+    nav ul a:hover, nav ul a.active { color: var(--gold); }
+
+    /* ── PAGE HEADER ── */
+    .page-header {
+      min-height: 45vh;
+      display: flex; flex-direction: column;
+      align-items: center; justify-content: center;
+      text-align: center;
+      padding: 8rem 2rem 4rem;
+      position: relative;
+      overflow: hidden;
+    }
+    .page-header-bg {
+      position: absolute; inset: 0;
+      background:
+        radial-gradient(ellipse 70% 70% at 50% 50%, rgba(201,168,76,0.06) 0%, transparent 70%),
+        radial-gradient(ellipse 100% 100% at 50% 50%, #07060f 40%, #020207 100%);
+    }
+    .page-header-line {
+      position: absolute;
+      bottom: 0; left: 10%; right: 10%;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(201,168,76,0.25), transparent);
+    }
+    .page-tag {
+      font-family: 'Crimson Pro', serif;
+      font-size: 0.75rem; font-weight: 200;
+      letter-spacing: 0.6em; text-transform: uppercase;
+      color: var(--gold); opacity: 0.7;
+      margin-bottom: 1rem;
+      position: relative; z-index: 2;
+      animation: fadeUp 1s ease 0.2s both;
+    }
+    .page-title {
+      font-family: 'Cinzel Decorative', serif;
+      font-size: clamp(2.5rem, 6vw, 5rem);
+      font-weight: 900; color: var(--gold-pale);
+      letter-spacing: 0.06em; line-height: 1;
+      text-shadow: 0 0 50px rgba(201,168,76,0.15);
+      position: relative; z-index: 2;
+      animation: fadeUp 1s ease 0.4s both;
+    }
+    .page-sub {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.1rem; font-style: italic;
+      color: var(--silver); opacity: 0.6;
+      margin-top: 1rem;
+      position: relative; z-index: 2;
+      animation: fadeUp 1s ease 0.6s both;
+    }
+
+    /* ── ALBUM SHOWCASE ── */
+    .disco-page { padding: 6rem 2rem; }
+    .disco-inner { max-width: 1200px; margin: 0 auto; }
+
+    .album-feature {
+      display: grid;
+      grid-template-columns: 380px 1fr;
+      gap: 5rem;
+      align-items: start;
+      margin-bottom: 8rem;
+      padding-bottom: 8rem;
+      border-bottom: 1px solid rgba(201,168,76,0.08);
+      animation: fadeUp 0.8s ease both;
+    }
+    .album-feature:last-child { border-bottom: none; margin-bottom: 0; }
+    .album-feature:nth-child(even) { grid-template-columns: 1fr 380px; }
+    .album-feature:nth-child(even) .album-cover-wrap { order: 2; }
+    .album-feature:nth-child(even) .album-info { order: 1; }
+
+    .album-cover-wrap {
+      position: relative;
+    }
+    .album-cover-wrap img {
+      width: 100%;
+      aspect-ratio: 1;
+      object-fit: cover;
+      display: block;
+      filter: grayscale(15%) contrast(1.05) brightness(0.85);
+      transition: filter 0.5s, transform 0.4s;
+    }
+    .album-cover-wrap:hover img {
+      filter: grayscale(0%) brightness(1);
+      transform: scale(1.02);
+    }
+    .album-cover-wrap::before {
+      content: '';
+      position: absolute; inset: -6px;
+      border: 1px solid rgba(201,168,76,0.15);
+      pointer-events: none; z-index: 1;
+    }
+    .album-number {
+      position: absolute;
+      top: -1.5rem; left: -1rem;
+      font-family: 'Cinzel Decorative', serif;
+      font-size: 5rem; font-weight: 900;
+      color: rgba(201,168,76,0.06);
+      line-height: 1;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .album-info { padding-top: 1rem; }
+    .album-year-tag {
+      font-family: 'Crimson Pro', serif;
+      font-size: 0.75rem; font-weight: 200;
+      letter-spacing: 0.5em; text-transform: uppercase;
+      color: var(--gold); margin-bottom: 0.8rem; display: block;
+    }
+    .album-title {
+      font-family: 'Cinzel Decorative', serif;
+      font-size: clamp(1.4rem, 3vw, 2.2rem);
+      font-weight: 700; color: var(--gold-pale);
+      line-height: 1.2; margin-bottom: 1.5rem;
+    }
+    .album-desc {
+      font-size: 1.15rem; line-height: 1.9;
+      color: var(--text); font-weight: 300;
+      opacity: 0.8; margin-bottom: 2rem;
+    }
+    .album-tags {
+      display: flex; flex-wrap: wrap; gap: 0.6rem; margin-bottom: 2rem;
+    }
+    .tag {
+      font-family: 'Crimson Pro', serif;
+      font-size: 0.7rem; letter-spacing: 0.25em;
+      text-transform: uppercase; color: var(--gold-dim);
+      border: 1px solid rgba(201,168,76,0.15);
+      padding: 0.4rem 1rem;
+    }
+    .tracklist-title {
+      font-family: 'Crimson Pro', serif;
+      font-size: 0.7rem; letter-spacing: 0.4em;
+      text-transform: uppercase; color: var(--gold);
+      margin-bottom: 1rem;
+    }
+    .tracklist {
+      list-style: none;
+      columns: 2; column-gap: 2rem;
+    }
+    .tracklist li {
+      font-size: 0.95rem;
+      color: var(--silver);
+      padding: 0.35rem 0;
+      border-bottom: 1px solid rgba(201,168,76,0.05);
+      display: flex; align-items: baseline; gap: 0.6rem;
+      break-inside: avoid;
+    }
+    .track-num {
+      font-family: 'Crimson Pro', serif;
+      font-size: 0.7rem; color: var(--gold-dim);
+      opacity: 0.6; min-width: 1.2rem;
+    }
+
+    /* ── FOOTER ── */
+    footer {
+      padding: 4rem 2rem; text-align: center;
+      border-top: 1px solid rgba(201,168,76,0.08);
+      background: var(--black);
+    }
+    .footer-logo { font-family: 'Cinzel Decorative', serif; font-size: 1.5rem; color: var(--gold-dim); letter-spacing: 0.2em; margin-bottom: 1.5rem; display: block; }
+    .footer-links { display: flex; justify-content: center; gap: 2rem; margin-bottom: 2rem; flex-wrap: wrap; }
+    .footer-links a {
+      font-family: 'Crimson Pro', serif; font-size: 0.8rem;
+      letter-spacing: 0.3em; text-transform: uppercase;
+      color: var(--silver); text-decoration: none;
+      opacity: 0.5; transition: opacity 0.3s, color 0.3s;
+    }
+    .footer-links a:hover { opacity: 1; color: var(--gold); }
+    .footer-copy { font-size: 0.8rem; color: var(--smoke); opacity: 0.5; letter-spacing: 0.1em; }
+
+    @keyframes fadeUp { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: translateY(0); } }
+
+    @media (max-width: 900px) {
+      .album-feature { grid-template-columns: 1fr !important; gap: 3rem; }
+      .album-feature:nth-child(even) .album-cover-wrap { order: 1; }
+      .album-feature:nth-child(even) .album-info { order: 2; }
+      .album-cover-wrap img { max-height: 350px; width: 100%; }
+      .tracklist { columns: 1; }
+    }
+    @media (max-width: 768px) { nav { padding: 1rem 1.5rem; } nav ul { gap: 1.2rem; } }
+    @media (max-width: 480px) { nav ul { display: none; } }
+  </style>
+</head>
+<body>
+
+<nav>
+  <a class="logo" href="index.html">Sleep Token</a>
+  <ul>
+    <li><a href="index.html">Acasă</a></li>
+    <li><a href="discografie.html" class="active">Discografie</a></li>
+    <li><a href="galerie.html">Galerie & Versuri</a></li>
+  </ul>
+</nav>
+
+<div class="page-header">
+  <div class="page-header-bg"></div>
+  <div class="page-header-line"></div>
+  <p class="page-tag">Ofranda sonoră</p>
+  <h1 class="page-title">Discografie</h1>
+  <p class="page-sub">Patru albume. Un singur ritual.</p>
+</div>
+
+<section class="disco-page">
+  <div class="disco-inner">
+
+    <!-- ALBUM 1 -->
+    <div class="album-feature">
+      <div class="album-cover-wrap">
+        <div class="album-number">01</div>
+        <img src="imagini/sleep-token-sundowning.jpg"
+             onerror="this.src='https://upload.wikimedia.org/wikipedia/en/0/04/Sleep_Token_-_Sundowning.jpg'"
+             alt="Sundowning">
+      </div>
+      <div class="album-info">
+        <span class="album-year-tag">2019 · Album de debut</span>
+        <h2 class="album-title">Sundowning</h2>
+        <p class="album-desc">
+          Debutul trupei este o odisee emoțională prin iubire, pierdere și devoțiune. Cu sunete ce oscilează între ballad-uri delicate și explozii de metal progresiv, <em>Sundowning</em> a stabilit identitatea unică a Sleep Token — o trupă imposibil de categorisit, pur și simplu de simțit.
+        </p>
+        <div class="album-tags">
+          <span class="tag">Progressive Metal</span>
+          <span class="tag">Art Rock</span>
+          <span class="tag">R&B</span>
+          <span class="tag">Atmospheric</span>
+        </div>
+        <p class="tracklist-title">Tracklist</p>
+        <ol class="tracklist">
+          <li><span class="track-num">01</span> The Night Does Not Belong to God</li>
+          <li><span class="track-num">02</span> The Offering</li>
+          <li><span class="track-num">03</span> Levitate</li>
+          <li><span class="track-num">04</span> Dark Signs</li>
+          <li><span class="track-num">05</span> Higher</li>
+          <li><span class="track-num">06</span> Take Aim</li>
+          <li><span class="track-num">07</span> Give</li>
+          <li><span class="track-num">08</span> Gods</li>
+          <li><span class="track-num">09</span> Sugar</li>
+          <li><span class="track-num">10</span> Say That You Will</li>
+          <li><span class="track-num">11</span> Drag Me Under</li>
+          <li><span class="track-num">12</span> Blood Sport</li>
+        </ol>
+      </div>
+    </div>
+
+    <!-- ALBUM 2 -->
+    <div class="album-feature">
+      <div class="album-cover-wrap">
+        <div class="album-number">02</div>
+        <img src="imagini/5b8b0f9bcadfa80a7610382de12a5c9c.1000x1000x1.png"
+             onerror="this.src='https://upload.wikimedia.org/wikipedia/en/8/84/Sleep_Token_This_Place_Will_Become_Your_Home.jpg'"
+             alt="This Place Will Become Your Tomb">
+      </div>
+      <div class="album-info">
+        <span class="album-year-tag">2021 · Al doilea album</span>
+        <h2 class="album-title">This Place Will Become Your Tomb</h2>
+        <p class="album-desc">
+          Al doilea capitol din saga Sleep Token aprofundează temele obsesiei și devoțiunii absolute. Producția devine mai elaborată, alternând momente de o fragilitate devastatoare cu valuri de heavy metal. Albumul a consolidat trupa ca unul dintre cele mai originale grupuri ale generației.
+        </p>
+        <div class="album-tags">
+          <span class="tag">Progressive Metal</span>
+          <span class="tag">Nu-Metal</span>
+          <span class="tag">Dream Pop</span>
+          <span class="tag">Djent</span>
+        </div>
+        <p class="tracklist-title">Tracklist</p>
+        <ol class="tracklist">
+          <li><span class="track-num">01</span> Atlantic</li>
+          <li><span class="track-num">02</span> Hypnosis</li>
+          <li><span class="track-num">03</span> Mine</li>
+          <li><span class="track-num">04</span> Like That</li>
+          <li><span class="track-num">05</span> The Love You Want</li>
+          <li><span class="track-num">06</span> Fall for Me</li>
+          <li><span class="track-num">07</span> Alkaline</li>
+          <li><span class="track-num">08</span> Distraction</li>
+          <li><span class="track-num">09</span> Descending</li>
+		  <li><span class="track-num">10</span> Telomeres</li>
+		  <li><span class="track-num">11</span> High Water</li>
+		  <li><span class="track-num">12</span> Missing Limbs</li>
+        </ol>
+      </div>
+    </div>
+
+    <!-- ALBUM 3 -->
+    <div class="album-feature">
+      <div class="album-cover-wrap">
+        <div class="album-number">03</div>
+        <img src="imagini/Sleep-Token-TMBTE-Banner.png"
+             onerror="this.src='https://upload.wikimedia.org/wikipedia/en/f/fc/Sleep_Token_-_Take_Me_Back_to_Eden.jpg'"
+             alt="Take Me Back to Eden">
+      </div>
+      <div class="album-info">
+        <span class="album-year-tag">2023 · Capodoperă · #3 UK Charts</span>
+        <h2 class="album-title">Take Me Back to Eden</h2>
+        <p class="album-desc">
+          Masterpiece-ul trupei și momentul care i-a propulsat în mainstream. <em>Take Me Back to Eden</em> este un album monumental — 11 piese ce traversează djent brutal, pop hypnotic și metal simfonic. Piesele The Summoning și The Apparition au deveneat hituri globale.
+        </p>
+        <div class="album-tags">
+          <span class="tag">Progressive Metal</span>
+          <span class="tag">Djent</span>
+          <span class="tag">Art Metal</span>
+          <span class="tag">#3 UK</span>
+        </div>
+        <p class="tracklist-title">Tracklist</p>
+        <ol class="tracklist">
+          <li><span class="track-num">01</span> Chokehold</li>
+          <li><span class="track-num">02</span> The Summoning</li>
+          <li><span class="track-num">03</span> Granite</li>
+          <li><span class="track-num">04</span> Aqua Regia</li>
+          <li><span class="track-num">05</span> Vore</li>
+          <li><span class="track-num">06</span> Ascensionism</li>
+          <li><span class="track-num">07</span> Are You Really Okay?</li>
+          <li><span class="track-num">08</span> The Apparition</li>
+          <li><span class="track-num">09</span> DYWTYLM</li>
+          <li><span class="track-num">10</span> Rain</li>
+          <li><span class="track-num">11</span> Take Me Back to Eden</li>
+		  <li><span class="track-num">11</span> Euclid</li>
+        </ol>
+      </div>
+    </div>
+
+    <!-- ALBUM 4 -->
+    <div class="album-feature">
+      <div class="album-cover-wrap">
+        <div class="album-number">04</div>
+        <img src="imagini/Sleep-Token_Even-in-Arcadia.png"
+             onerror="this.src='https://upload.wikimedia.org/wikipedia/en/thumb/9/9c/Even_in_arcadia_album_cover.jpg/220px-Even_in_arcadia_album_cover.jpg'"
+             alt="Even in Arcadia">
+      </div>
+      <div class="album-info">
+        <span class="album-year-tag">2025 · Al patrulea album</span>
+        <h2 class="album-title">Even in Arcadia</h2>
+        <p class="album-desc">
+          Cel mai recent capitol din saga Sleep Token. <em>Even in Arcadia</em> continuă explorarea sonică a trupei, împingând granițele genului și mai departe. Ritualul continuă — și adepții răspund cu o devoțiune fără precedent.
+        </p>
+        <div class="album-tags">
+          <span class="tag">Progressive Metal</span>
+          <span class="tag">Art Rock</span>
+          <span class="tag">2025</span>
+        </div>
+		<p class="tracklist-title">Tracklist</p>
+        <ol class="tracklist">
+          <li><span class="track-num">01</span> Look to Windward</li>
+          <li><span class="track-num">02</span> Emergence</li>
+          <li><span class="track-num">03</span> Past Self</li>
+          <li><span class="track-num">04</span> Dangerous</li>
+          <li><span class="track-num">05</span> Caramel</li>
+          <li><span class="track-num">06</span> Even in Arcadia</li>
+          <li><span class="track-num">07</span> Provider</li>
+          <li><span class="track-num">08</span> Damocles</li>
+          <li><span class="track-num">09</span> Gethsemane</li>
+          <li><span class="track-num">10</span> Infinite Baths</li>
+        </ol>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<footer>
+  <span class="footer-logo">Sleep Token</span>
+  <div class="footer-links">
+    <a href="https://www.sleep-token.com/" target="_blank">Official Site</a>
+    <a href="https://open.spotify.com/artist/2n2RSaZqBuUUukhbLlpnE6" target="_blank">Spotify</a>
+    <a href="https://www.youtube.com/watch?v=uU5vVT_Cp7c" target="_blank">YouTube</a>
+    <a href="https://www.instagram.com/sleep_token/" target="_blank">Instagram</a>
+  </div>
+  <p class="footer-copy">
+    Site creat cu devoțiune · Sleep Token · Londra, UK · 2016–prezent<br>
+    <span style="opacity:0.35;font-size:0.75rem;">Fan-made — nu este un site oficial</span>
+  </p>
+</footer>
+
+</body>
+</html>

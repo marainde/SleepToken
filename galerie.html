@@ -1,0 +1,451 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Sleep Token — Galerie & Versuri</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700;900&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Crimson+Pro:ital,wght@0,200;0,300;1,200&display=swap" rel="stylesheet"/>
+  <style>
+    :root {
+      --black: #020207;
+      --deep: #07060f;
+      --void: #0d0b1a;
+      --gold: #c9a84c;
+      --gold-pale: #e8d5a0;
+      --gold-dim: #6e5a28;
+      --silver: #b8bfcc;
+      --smoke: #3a3650;
+      --text: #d4cfe8;
+      --red: #8b1a1a;
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      background: var(--black);
+      color: var(--text);
+      font-family: 'Cormorant Garamond', serif;
+      overflow-x: hidden;
+      cursor: crosshair;
+    }
+    body::before {
+      content: '';
+      position: fixed; inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+      pointer-events: none; z-index: 999; opacity: 0.5;
+    }
+
+    /* ── NAVBAR ── */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 1.2rem 3rem;
+      background: linear-gradient(180deg, rgba(2,2,7,0.95) 0%, transparent 100%);
+      border-bottom: 1px solid rgba(201,168,76,0.08);
+      backdrop-filter: blur(4px);
+    }
+    nav .logo {
+      font-family: 'Cinzel Decorative', serif; font-size: 1.1rem; font-weight: 700;
+      color: var(--gold); letter-spacing: 0.2em; text-decoration: none;
+    }
+    nav ul { list-style: none; display: flex; gap: 2rem; }
+    nav ul a {
+      font-family: 'Crimson Pro', serif; font-size: 0.85rem; font-weight: 200;
+      letter-spacing: 0.25em; text-transform: uppercase;
+      color: var(--silver); text-decoration: none; transition: color 0.3s;
+    }
+    nav ul a:hover, nav ul a.active { color: var(--gold); }
+
+    /* ── PAGE HEADER ── */
+    .page-header {
+      min-height: 45vh;
+      display: flex; flex-direction: column;
+      align-items: center; justify-content: center;
+      text-align: center;
+      padding: 8rem 2rem 4rem;
+      position: relative; overflow: hidden;
+    }
+    .page-header-bg {
+      position: absolute; inset: 0;
+      background:
+        radial-gradient(ellipse 50% 50% at 50% 50%, rgba(139,26,26,0.1) 0%, transparent 70%),
+        radial-gradient(ellipse 100% 100% at 50% 50%, #07060f 40%, #020207 100%);
+    }
+    .page-header-line {
+      position: absolute; bottom: 0; left: 10%; right: 10%; height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(201,168,76,0.25), transparent);
+    }
+    .page-tag {
+      font-family: 'Crimson Pro', serif; font-size: 0.75rem; font-weight: 200;
+      letter-spacing: 0.6em; text-transform: uppercase;
+      color: var(--gold); opacity: 0.7; margin-bottom: 1rem;
+      position: relative; z-index: 2;
+      animation: fadeUp 1s ease 0.2s both;
+    }
+    .page-title {
+      font-family: 'Cinzel Decorative', serif;
+      font-size: clamp(2rem, 6vw, 4.5rem);
+      font-weight: 900; color: var(--gold-pale);
+      letter-spacing: 0.06em; line-height: 1;
+      text-shadow: 0 0 50px rgba(201,168,76,0.15);
+      position: relative; z-index: 2;
+      animation: fadeUp 1s ease 0.4s both;
+    }
+    .page-sub {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.1rem; font-style: italic;
+      color: var(--silver); opacity: 0.6; margin-top: 1rem;
+      position: relative; z-index: 2;
+      animation: fadeUp 1s ease 0.6s both;
+    }
+
+    /* ── SHARED ── */
+    section { padding: 6rem 2rem; position: relative; }
+    .section-label {
+      font-family: 'Crimson Pro', serif; font-size: 0.75rem; font-weight: 200;
+      letter-spacing: 0.5em; text-transform: uppercase;
+      color: var(--gold); margin-bottom: 1rem; display: block;
+    }
+    .section-title {
+      font-family: 'Cinzel Decorative', serif;
+      font-size: clamp(1.8rem, 4vw, 3rem);
+      font-weight: 700; color: var(--gold-pale);
+      line-height: 1.2; margin-bottom: 2rem;
+    }
+    .divider {
+      width: 80px; height: 1px;
+      background: linear-gradient(90deg, transparent, var(--gold), transparent);
+      margin: 2rem auto;
+    }
+
+    /* ── GALLERY ── */
+    #gallery { background: var(--black); }
+    .gallery-inner { max-width: 1200px; margin: 0 auto; }
+
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr;
+      grid-template-rows: 300px 300px;
+      gap: 5px;
+      margin-top: 3rem;
+    }
+    .gallery-item { overflow: hidden; position: relative; }
+    .gallery-item:first-child { grid-row: span 2; }
+    .gallery-item img {
+      width: 100%; height: 100%;
+      object-fit: cover; display: block;
+      filter: grayscale(40%) contrast(1.1) brightness(0.75);
+      transition: all 0.6s;
+    }
+    .gallery-item:hover img {
+      filter: grayscale(0%) contrast(1) brightness(1);
+      transform: scale(1.05);
+    }
+    .gallery-item .caption {
+      position: absolute;
+      bottom: 0; left: 0; right: 0;
+      padding: 1rem 1.2rem;
+      background: linear-gradient(0deg, rgba(2,2,7,0.85) 0%, transparent 100%);
+      font-family: 'Crimson Pro', serif;
+      font-size: 0.7rem; letter-spacing: 0.3em;
+      text-transform: uppercase; color: var(--gold);
+      opacity: 0;
+      transition: opacity 0.4s;
+    }
+    .gallery-item:hover .caption { opacity: 1; }
+
+    /* second gallery row — full width strip */
+    .gallery-strip {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 5px;
+      margin-top: 5px;
+    }
+    .gallery-strip .gallery-item { height: 200px; }
+
+    /* ── LIGHTBOX ── */
+    .lightbox {
+      display: none;
+      position: fixed; inset: 0; z-index: 500;
+      background: rgba(2,2,7,0.95);
+      align-items: center; justify-content: center;
+    }
+    .lightbox.open { display: flex; }
+    .lightbox img {
+      max-width: 90vw; max-height: 85vh;
+      object-fit: contain;
+      filter: none !important;
+    }
+    .lightbox-close {
+      position: absolute; top: 2rem; right: 2.5rem;
+      font-family: 'Cinzel Decorative', serif;
+      font-size: 1.5rem; color: var(--gold);
+      cursor: pointer; opacity: 0.6;
+      transition: opacity 0.3s;
+    }
+    .lightbox-close:hover { opacity: 1; }
+
+    /* ── QUOTES ── */
+    #quotes {
+      background: linear-gradient(180deg, var(--black) 0%, var(--void) 50%, var(--black) 100%);
+    }
+    .quotes-inner { max-width: 860px; margin: 0 auto; }
+
+    .quote-card {
+      margin: 0 0 4rem;
+      padding: 3.5rem 3.5rem 3rem;
+      background: linear-gradient(135deg, rgba(13,11,26,0.7) 0%, rgba(7,6,15,0.7) 100%);
+      border: 1px solid rgba(201,168,76,0.08);
+      position: relative;
+      transition: border-color 0.4s;
+    }
+    .quote-card:hover { border-color: rgba(201,168,76,0.2); }
+    .quote-card::before {
+      content: '"';
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 10rem; font-weight: 900;
+      color: var(--gold-dim); opacity: 0.12;
+      position: absolute; top: -2.5rem; left: 1.5rem;
+      line-height: 1; pointer-events: none;
+    }
+    .quote-card::after {
+      content: '';
+      position: absolute; left: 0; top: 20%; bottom: 20%;
+      width: 2px;
+      background: linear-gradient(180deg, transparent, var(--gold-dim), transparent);
+    }
+    .quote-text {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(1.2rem, 2.5vw, 1.6rem);
+      font-style: italic; font-weight: 300;
+      line-height: 1.85; color: var(--gold-pale);
+      margin-bottom: 1.5rem;
+      white-space: pre-line;
+    }
+    .quote-meta {
+      display: flex; align-items: center; gap: 1rem;
+    }
+    .quote-line { flex: 1; height: 1px; background: rgba(201,168,76,0.1); }
+    .quote-source {
+      font-family: 'Crimson Pro', serif; font-size: 0.75rem;
+      letter-spacing: 0.3em; text-transform: uppercase;
+      color: var(--gold-dim);
+    }
+
+    /* ── FOOTER ── */
+    footer {
+      padding: 4rem 2rem; text-align: center;
+      border-top: 1px solid rgba(201,168,76,0.08);
+      background: var(--black);
+    }
+    .footer-logo { font-family: 'Cinzel Decorative', serif; font-size: 1.5rem; color: var(--gold-dim); letter-spacing: 0.2em; margin-bottom: 1.5rem; display: block; }
+    .footer-links { display: flex; justify-content: center; gap: 2rem; margin-bottom: 2rem; flex-wrap: wrap; }
+    .footer-links a {
+      font-family: 'Crimson Pro', serif; font-size: 0.8rem;
+      letter-spacing: 0.3em; text-transform: uppercase;
+      color: var(--silver); text-decoration: none;
+      opacity: 0.5; transition: opacity 0.3s, color 0.3s;
+    }
+    .footer-links a:hover { opacity: 1; color: var(--gold); }
+    .footer-copy { font-size: 0.8rem; color: var(--smoke); opacity: 0.5; letter-spacing: 0.1em; }
+
+    @keyframes fadeUp { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: translateY(0); } }
+
+    @media (max-width: 900px) {
+      .gallery-grid {
+        grid-template-columns: 1fr 1fr;
+        grid-template-rows: auto;
+      }
+      .gallery-item:first-child { grid-row: span 1; }
+      .gallery-strip { grid-template-columns: 1fr 1fr; }
+    }
+    @media (max-width: 768px) {
+      nav { padding: 1rem 1.5rem; }
+      nav ul { gap: 1.2rem; }
+      .quote-card { padding: 2.5rem 2rem; }
+    }
+    @media (max-width: 480px) {
+      nav ul { display: none; }
+      .gallery-grid { grid-template-columns: 1fr; }
+      .gallery-strip { grid-template-columns: 1fr 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- LIGHTBOX -->
+<div class="lightbox" id="lightbox">
+  <span class="lightbox-close" onclick="closeLightbox()">✕</span>
+  <img id="lightbox-img" src="" alt="">
+</div>
+
+<nav>
+  <a class="logo" href="index.html">Sleep Token</a>
+  <ul>
+    <li><a href="index.html">Acasă</a></li>
+    <li><a href="discografie.html">Discografie</a></li>
+    <li><a href="galerie.html" class="active">Galerie & Versuri</a></li>
+  </ul>
+</nav>
+
+<div class="page-header">
+  <div class="page-header-bg"></div>
+  <div class="page-header-line"></div>
+  <p class="page-tag">Ritual vizual & sonar</p>
+  <h1 class="page-title">Galerie & Versuri</h1>
+  <p class="page-sub">Imagini din umbră. Cuvinte din abis.</p>
+</div>
+
+<!-- GALLERY -->
+<section id="gallery">
+  <div class="gallery-inner">
+    <span class="section-label">Imagini</span>
+    <h2 class="section-title" style="text-align:center;">Ritual Vizual</h2>
+    <div class="divider"></div>
+
+    <div class="gallery-grid">
+      <div class="gallery-item" onclick="openLightbox(this)">
+        <img src="imagini/Caramel.webp"
+             onerror="this.src='https://upload.wikimedia.org/wikipedia/commons/thumb/8/8a/Sleep_Token_at_Cruel_World_-_2023_%28cropped%29.jpg/800px-Sleep_Token_at_Cruel_World_-_2023_%28cropped%29.jpg'"
+             alt="Sleep Token live">
+        <div class="caption">Sleep Token — Live</div>
+      </div>
+      <div class="gallery-item" onclick="openLightbox(this)">
+        <img src="imagini/Emergence.webp"
+             onerror="this.src='https://upload.wikimedia.org/wikipedia/commons/thumb/6/6b/Sleep_Token_performing_at_Download_Festival_2023.jpg/640px-Sleep_Token_performing_at_Download_Festival_2023.jpg'"
+             alt="Emergence">
+        <div class="caption">Emergence</div>
+      </div>
+      <div class="gallery-item" onclick="openLightbox(this)">
+        <img src="imagini/look+to+windward.webp"
+             onerror="this.src='https://upload.wikimedia.org/wikipedia/commons/thumb/6/6b/Sleep_Token_performing_at_Download_Festival_2023.jpg/640px-Sleep_Token_performing_at_Download_Festival_2023.jpg'"
+             alt="Look to Windward">
+        <div class="caption">Look to Windward</div>
+      </div>
+      <div class="gallery-item" onclick="openLightbox(this)">
+        <img src="imagini/Provider.webp"
+             onerror="this.src='https://upload.wikimedia.org/wikipedia/commons/thumb/8/8a/Sleep_Token_at_Cruel_World_-_2023_%28cropped%29.jpg/800px-Sleep_Token_at_Cruel_World_-_2023_%28cropped%29.jpg'"
+             alt="Provider">
+        <div class="caption">Provider</div>
+      </div>
+      <div class="gallery-item" onclick="openLightbox(this)">
+        <img src="imagini/Damocles.webp"
+             onerror="this.src='https://upload.wikimedia.org/wikipedia/commons/thumb/6/6b/Sleep_Token_performing_at_Download_Festival_2023.jpg/640px-Sleep_Token_performing_at_Download_Festival_2023.jpg'"
+             alt="Damocles">
+        <div class="caption">Damocles</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- QUOTES -->
+<section id="quotes">
+  <div class="quotes-inner">
+    <span class="section-label" style="text-align:center;display:block;">Cuvintele ritualului</span>
+    <h2 class="section-title" style="text-align:center;">Versuri selectate</h2>
+    <div class="divider"></div>
+
+    <div class="quote-card">
+      <p class="quote-text">I've got a river running right into you
+I've got a blood trail, red in the blue
+Something you say or something you do
+The taste of the divine</p>
+      <div class="quote-meta">
+        <div class="quote-line"></div>
+        <span class="quote-source">The Summoning · Take Me Back to Eden, 2023</span>
+        <div class="quote-line"></div>
+      </div>
+    </div>
+
+    <div class="quote-card">
+      <p class="quote-text">Beneath the stormy seas
+Above the mountain peaks
+It's all the same to me
+It makes no difference
+
+I've seen my days unfold
+Done the impossible
+I'd turn my walls to gold
+To bring you home again</p>
+      <div class="quote-meta">
+        <div class="quote-line"></div>
+        <span class="quote-source">Chokehold · This Place Will Become Your Tomb, 2021</span>
+        <div class="quote-line"></div>
+      </div>
+    </div>
+
+    <div class="quote-card">
+      <p class="quote-text">This is a given, an offering
+In your favor, a sacrifice in your name
+But I know you've got a taste
+So just take a bite of me</p>
+      <div class="quote-meta">
+        <div class="quote-line"></div>
+        <span class="quote-source">The Offering · Sundowning, 2019</span>
+        <div class="quote-line"></div>
+      </div>
+    </div>
+
+    <div class="quote-card">
+      <p class="quote-text">My, my, those eyes like fire
+I'm a winged insect, you're a funeral pyre
+Come now, bite through these wires
+I'm a waking hell and the gods grow tired
+Reset my patient violence along both lines of a pathway higher
+Grow back your sharpest teeth, you know my desire</p>
+      <div class="quote-meta">
+        <div class="quote-line"></div>
+        <span class="quote-source">Take Me Back to Eden · Take Me Back to Eden, 2023</span>
+        <div class="quote-line"></div>
+      </div>
+    </div>
+
+    <div class="quote-card">
+      <p class="quote-text">I raised you in the dark
+Caught you reading by the sunrise
+You wandered from the path
+Through the silence of the hillside</p>
+      <div class="quote-meta">
+        <div class="quote-line"></div>
+        <span class="quote-source">Are You Really Okay? · Take Me Back to Eden, 2023</span>
+        <div class="quote-line"></div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<footer>
+  <span class="footer-logo">Sleep Token</span>
+  <div class="footer-links">
+    <a href="https://www.sleep-token.com/" target="_blank">Official Site</a>
+    <a href="https://open.spotify.com/artist/2n2RSaZqBuUUukhbLlpnE6" target="_blank">Spotify</a>
+    <a href="https://www.youtube.com/watch?v=uU5vVT_Cp7c" target="_blank">YouTube</a>
+    <a href="https://www.instagram.com/sleep_token/" target="_blank">Instagram</a>
+  </div>
+  <p class="footer-copy">
+    Site creat cu devoțiune · Sleep Token · Londra, UK · 2016–prezent<br>
+    <span style="opacity:0.35;font-size:0.75rem;">Fan-made — nu este un site oficial</span>
+  </p>
+</footer>
+
+<script>
+  function openLightbox(el) {
+    const img = el.querySelector('img');
+    document.getElementById('lightbox-img').src = img.src;
+    document.getElementById('lightbox').classList.add('open');
+    document.body.style.overflow = 'hidden';
+  }
+  function closeLightbox() {
+    document.getElementById('lightbox').classList.remove('open');
+    document.body.style.overflow = '';
+  }
+  document.getElementById('lightbox').addEventListener('click', function(e) {
+    if (e.target === this) closeLightbox();
+  });
+  document.addEventListener('keydown', function(e) {
+    if (e.key === 'Escape') closeLightbox();
+  });
+</script>
+
+</body>
+</html>

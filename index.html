@@ -1,0 +1,480 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Sleep Token — Worship the Vessel</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700;900&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Crimson+Pro:ital,wght@0,200;0,300;1,200&display=swap" rel="stylesheet"/>
+  <style>
+    :root {
+      --black: #020207;
+      --deep: #07060f;
+      --void: #0d0b1a;
+      --gold: #c9a84c;
+      --gold-pale: #e8d5a0;
+      --gold-dim: #6e5a28;
+      --silver: #b8bfcc;
+      --smoke: #3a3650;
+      --text: #d4cfe8;
+      --red: #8b1a1a;
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      background: var(--black);
+      color: var(--text);
+      font-family: 'Cormorant Garamond', serif;
+      overflow-x: hidden;
+      cursor: crosshair;
+    }
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+      pointer-events: none;
+      z-index: 999;
+      opacity: 0.5;
+    }
+
+    /* ── NAVBAR ── */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1.2rem 3rem;
+      background: linear-gradient(180deg, rgba(2,2,7,0.95) 0%, transparent 100%);
+      border-bottom: 1px solid rgba(201,168,76,0.08);
+      backdrop-filter: blur(4px);
+    }
+    nav .logo {
+      font-family: 'Cinzel Decorative', serif;
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: var(--gold);
+      letter-spacing: 0.2em;
+      text-decoration: none;
+    }
+    nav ul { list-style: none; display: flex; gap: 2rem; }
+    nav ul a {
+      font-family: 'Crimson Pro', serif;
+      font-size: 0.85rem;
+      font-weight: 200;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: var(--silver);
+      text-decoration: none;
+      transition: color 0.3s;
+    }
+    nav ul a:hover, nav ul a.active { color: var(--gold); }
+
+    /* ── HERO ── */
+    #hero {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      overflow: hidden;
+      text-align: center;
+      padding: 2rem;
+    }
+    .hero-bg {
+      position: absolute; inset: 0;
+      background:
+        radial-gradient(ellipse 60% 60% at 50% 30%, rgba(139,26,26,0.18) 0%, transparent 70%),
+        radial-gradient(ellipse 80% 50% at 50% 80%, rgba(201,168,76,0.07) 0%, transparent 60%),
+        radial-gradient(ellipse 100% 100% at 50% 50%, #07060f 40%, #020207 100%);
+    }
+    .orb {
+      position: absolute;
+      width: 500px; height: 500px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(139,26,26,0.15) 0%, transparent 70%);
+      animation: pulse 6s ease-in-out infinite;
+      pointer-events: none;
+    }
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); opacity: 0.6; }
+      50% { transform: scale(1.15); opacity: 1; }
+    }
+    .sigil-container {
+      position: relative; z-index: 2;
+      margin-bottom: 2.5rem;
+      animation: fadeIn 2s ease forwards;
+    }
+    .sigil-svg {
+      width: 160px; height: 160px;
+      animation: rotateSlow 30s linear infinite;
+      filter: drop-shadow(0 0 20px rgba(201,168,76,0.3));
+    }
+    @keyframes rotateSlow { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+    .hero-title {
+      font-family: 'Cinzel Decorative', serif;
+      font-size: clamp(2.8rem, 8vw, 6.5rem);
+      font-weight: 900;
+      color: var(--gold);
+      line-height: 1;
+      letter-spacing: 0.08em;
+      text-shadow: 0 0 60px rgba(201,168,76,0.25), 0 0 120px rgba(139,26,26,0.2);
+      position: relative; z-index: 2;
+      animation: fadeUp 1.5s ease 0.3s both;
+    }
+    .hero-sub {
+      font-family: 'Crimson Pro', serif;
+      font-size: clamp(0.8rem, 2vw, 1rem);
+      font-weight: 200;
+      letter-spacing: 0.6em;
+      text-transform: uppercase;
+      color: var(--gold-pale);
+      opacity: 0.7;
+      margin-top: 1rem;
+      position: relative; z-index: 2;
+      animation: fadeUp 1.5s ease 0.6s both;
+    }
+    .hero-vessel {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(1rem, 2.5vw, 1.4rem);
+      font-style: italic;
+      font-weight: 300;
+      color: var(--silver);
+      margin-top: 2rem;
+      max-width: 520px;
+      line-height: 1.8;
+      opacity: 0.8;
+      position: relative; z-index: 2;
+      animation: fadeUp 1.5s ease 0.9s both;
+    }
+    .hero-nav-btns {
+      display: flex;
+      gap: 1.5rem;
+      margin-top: 3rem;
+      position: relative; z-index: 2;
+      animation: fadeUp 1.5s ease 1.2s both;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+    .btn {
+      font-family: 'Crimson Pro', serif;
+      font-size: 0.8rem;
+      font-weight: 200;
+      letter-spacing: 0.35em;
+      text-transform: uppercase;
+      color: var(--gold);
+      border: 1px solid rgba(201,168,76,0.35);
+      padding: 0.85rem 2.2rem;
+      text-decoration: none;
+      transition: all 0.3s;
+      background: transparent;
+    }
+    .btn:hover {
+      background: rgba(201,168,76,0.08);
+      border-color: var(--gold);
+      color: var(--gold-pale);
+    }
+    .btn.primary {
+      background: rgba(201,168,76,0.1);
+      border-color: var(--gold);
+    }
+    .scroll-hint {
+      position: absolute;
+      bottom: 2.5rem; left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.5rem;
+      opacity: 0.4;
+      animation: fadeIn 2s ease 2s both;
+    }
+    .scroll-hint span {
+      font-size: 0.7rem;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      font-family: 'Crimson Pro', serif;
+    }
+    .scroll-line {
+      width: 1px; height: 40px;
+      background: linear-gradient(180deg, var(--gold) 0%, transparent 100%);
+      animation: scrollAnim 2s ease-in-out infinite;
+    }
+    @keyframes scrollAnim {
+      0%, 100% { transform: scaleY(1); opacity: 0.4; }
+      50% { transform: scaleY(0.4); opacity: 0.8; }
+    }
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(30px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+
+    /* ── SECTIONS ── */
+    section { padding: 7rem 2rem; position: relative; }
+    .section-label {
+      font-family: 'Crimson Pro', serif;
+      font-size: 0.75rem;
+      font-weight: 200;
+      letter-spacing: 0.5em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 1rem;
+      display: block;
+    }
+    .section-title {
+      font-family: 'Cinzel Decorative', serif;
+      font-size: clamp(1.8rem, 4vw, 3rem);
+      font-weight: 700;
+      color: var(--gold-pale);
+      line-height: 1.2;
+      margin-bottom: 2rem;
+    }
+    .divider {
+      width: 80px; height: 1px;
+      background: linear-gradient(90deg, transparent, var(--gold), transparent);
+      margin: 2rem auto;
+    }
+
+    /* ── ABOUT ── */
+    #about { background: linear-gradient(180deg, var(--black) 0%, var(--void) 100%); }
+    .about-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 5rem;
+      align-items: center;
+    }
+    .about-image-wrap { position: relative; }
+    .about-image-wrap img {
+      width: 100%; height: 480px;
+      object-fit: cover;
+      filter: grayscale(30%) contrast(1.1) brightness(0.75);
+      display: block;
+    }
+    .about-image-wrap::before {
+      content: '';
+      position: absolute; inset: -8px;
+      border: 1px solid rgba(201,168,76,0.2);
+      pointer-events: none; z-index: 1;
+    }
+    .about-image-wrap::after {
+      content: '';
+      position: absolute; inset: 0;
+      background: linear-gradient(135deg, rgba(139,26,26,0.2) 0%, transparent 60%);
+      pointer-events: none;
+    }
+    .about-text p {
+      font-size: 1.2rem;
+      line-height: 1.9;
+      color: var(--text);
+      font-weight: 300;
+      margin-bottom: 1.5rem;
+      opacity: 0.85;
+    }
+    .about-text p em { color: var(--gold-pale); font-style: italic; }
+
+    /* ── MEMBERS ── */
+    #members { background: var(--black); }
+    .members-inner { max-width: 900px; margin: 0 auto; text-align: center; }
+    .vessel-card {
+      background: linear-gradient(135deg, rgba(13,11,26,0.9) 0%, rgba(7,6,15,0.9) 100%);
+      border: 1px solid rgba(201,168,76,0.12);
+      padding: 3rem 2.5rem;
+      margin: 3rem auto;
+      max-width: 600px;
+      position: relative;
+      transition: border-color 0.4s, transform 0.4s;
+    }
+    .vessel-card:hover { border-color: rgba(201,168,76,0.35); transform: translateY(-4px); }
+    .vessel-card::before {
+      content: '';
+      position: absolute;
+      top: -1px; left: 15%; right: 15%;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--gold), transparent);
+    }
+    .vessel-name { font-family: 'Cinzel Decorative', serif; font-size: 2rem; color: var(--gold); margin-bottom: 0.5rem; }
+    .vessel-role {
+      font-family: 'Crimson Pro', serif;
+      font-size: 0.8rem;
+      letter-spacing: 0.4em;
+      text-transform: uppercase;
+      color: var(--gold-dim);
+      margin-bottom: 1.5rem;
+    }
+    .vessel-desc { font-size: 1.1rem; line-height: 1.8; color: var(--silver); font-weight: 300; }
+    .member-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; margin-top: 3rem; }
+    .member-mini {
+      border: 1px solid rgba(201,168,76,0.1);
+      padding: 2rem 1.5rem;
+      text-align: center;
+      transition: all 0.3s;
+      background: rgba(7,6,15,0.6);
+    }
+    .member-mini:hover { border-color: rgba(201,168,76,0.3); background: rgba(13,11,26,0.8); }
+    .member-icon { font-size: 2rem; margin-bottom: 1rem; display: block; opacity: 0.7; }
+    .member-mini h3 { font-family: 'Cinzel Decorative', serif; font-size: 0.9rem; color: var(--gold-pale); margin-bottom: 0.5rem; }
+    .member-mini p { font-size: 0.85rem; color: var(--silver); opacity: 0.7; letter-spacing: 0.1em; }
+
+    /* ── FOOTER ── */
+    footer {
+      padding: 4rem 2rem;
+      text-align: center;
+      border-top: 1px solid rgba(201,168,76,0.08);
+      background: var(--black);
+    }
+    .footer-logo { font-family: 'Cinzel Decorative', serif; font-size: 1.5rem; color: var(--gold-dim); letter-spacing: 0.2em; margin-bottom: 1.5rem; display: block; }
+    .footer-links { display: flex; justify-content: center; gap: 2rem; margin-bottom: 2rem; flex-wrap: wrap; }
+    .footer-links a {
+      font-family: 'Crimson Pro', serif;
+      font-size: 0.8rem;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: var(--silver);
+      text-decoration: none;
+      opacity: 0.5;
+      transition: opacity 0.3s, color 0.3s;
+    }
+    .footer-links a:hover { opacity: 1; color: var(--gold); }
+    .footer-copy { font-size: 0.8rem; color: var(--smoke); opacity: 0.5; letter-spacing: 0.1em; }
+
+    @media (max-width: 768px) {
+      nav { padding: 1rem 1.5rem; }
+      nav ul { gap: 1.2rem; }
+      .about-inner { grid-template-columns: 1fr; gap: 3rem; }
+      .member-grid { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 480px) {
+      nav ul { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+<nav>
+  <a class="logo" href="index.html">Sleep Token</a>
+  <ul>
+    <li><a href="index.html" class="active">Acasă</a></li>
+    <li><a href="discografie.html">Discografie</a></li>
+    <li><a href="galerie.html">Galerie & Versuri</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-bg"></div>
+  <div class="orb"></div>
+  <div class="sigil-container">
+    <svg class="sigil-svg" viewBox="0 0 160 160" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <circle cx="80" cy="80" r="70" stroke="#c9a84c" stroke-width="0.6" opacity="0.4"/>
+      <circle cx="80" cy="80" r="55" stroke="#c9a84c" stroke-width="0.4" opacity="0.25"/>
+      <circle cx="80" cy="80" r="40" stroke="#c9a84c" stroke-width="0.4" opacity="0.2"/>
+      <polygon points="80,12 142,120 18,120" stroke="#c9a84c" stroke-width="0.8" fill="none" opacity="0.5"/>
+      <polygon points="80,148 18,40 142,40" stroke="#c9a84c" stroke-width="0.6" fill="none" opacity="0.35"/>
+      <line x1="80" y1="30" x2="80" y2="130" stroke="#c9a84c" stroke-width="0.5" opacity="0.3"/>
+      <line x1="30" y1="80" x2="130" y2="80" stroke="#c9a84c" stroke-width="0.5" opacity="0.3"/>
+      <circle cx="80" cy="80" r="6" fill="#c9a84c" opacity="0.7"/>
+      <circle cx="80" cy="80" r="3" fill="#fff" opacity="0.5"/>
+      <circle cx="80" cy="12" r="2" fill="#c9a84c" opacity="0.6"/>
+      <circle cx="142" cy="120" r="2" fill="#c9a84c" opacity="0.6"/>
+      <circle cx="18" cy="120" r="2" fill="#c9a84c" opacity="0.6"/>
+    </svg>
+  </div>
+  <h1 class="hero-title">Sleep Token</h1>
+  <p class="hero-sub">Progressive Metal · Nu-Metal · Art Rock</p>
+  <p class="hero-vessel">
+    „I'm caught up in her design
+And how it connects to mine
+I see in a different light
+The objects of my desire"
+  </p>
+  <div class="hero-nav-btns">
+    <a href="discografie.html" class="btn primary">Discografie</a>
+    <a href="galerie.html" class="btn">Galerie & Versuri</a>
+  </div>
+  <div class="scroll-hint">
+    <span>Coboară</span>
+    <div class="scroll-line"></div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="about-inner">
+    <div class="about-image-wrap">
+      <img src="imagini/Sleep-Tokens-Musical-Journey--1536x941.webp"
+           onerror="this.src='https://upload.wikimedia.org/wikipedia/commons/thumb/8/8a/Sleep_Token_at_Cruel_World_-_2023_%28cropped%29.jpg/800px-Sleep_Token_at_Cruel_World_-_2023_%28cropped%29.jpg'"
+           alt="Sleep Token">
+    </div>
+    <div class="about-text">
+      <span class="section-label">Povestea</span>
+      <h2 class="section-title">Cine sunt Sleep Token?</h2>
+      <p>
+        Sleep Token este un proiect muzical britanic de <em>progressive metal</em>, fondat în Londra în jurul anului 2016. Trupa este construită în jurul unui mister deliberat — membrii rămân anonimi, purtând măști și costume ritualice pe scenă.
+      </p>
+      <p>
+        Liderul trupei, cunoscut doar ca <em>Vessel</em>, este singura voce publică a grupului. Muzica lor fuzionează progresivul cu nu-metalul, R&amp;B-ul modern, pop-ul alternativ și metal-ul brutal, creând un sunet imposibil de categorisit.
+      </p>
+      <p>
+        Conceptul stă sub semnul devoțiunii față de o entitate misterioasă numită <em>Sleep</em>, iar fiecare album este tratat ca o ofrandă ritualistică.
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- MEMBERS -->
+<section id="members">
+  <div class="members-inner">
+    <span class="section-label">Membrii</span>
+    <h2 class="section-title">The Vesselets</h2>
+    <div class="divider"></div>
+    <div class="vessel-card">
+      <div class="vessel-name">Vessel</div>
+      <div class="vessel-role">Voce principală · Pian</div>
+      <p class="vessel-desc">
+        Misteriosul lider al trupei. Identitatea sa reală este necunoscută publicului. Vocea sa acoperă un registru extraordinar — de la tenorul delicat al baladelor la growl-ul devastator al pieselor heavy. El este legătura dintre lumea noastră și entitatea Sleep.
+      </p>
+    </div>
+    <div class="member-grid">
+      <div class="member-mini">
+        <span class="member-icon">🥁</span>
+        <h3>II</h3>
+        <p>Baterie</p>
+      </div>
+      <div class="member-mini">
+        <span class="member-icon">🎸</span>
+        <h3>III</h3>
+        <p>Bas</p>
+      </div>
+      <div class="member-mini">
+        <span class="member-icon">🎸</span>
+        <h3>IV</h3>
+        <p>Chitară</p>
+      </div>
+    </div>
+    <p style="margin-top:2rem;font-style:italic;opacity:0.5;font-size:0.95rem;">
+      Membrii trupei, în afara lui Vessel, sunt cunoscuți doar prin numere romane, păstrând anonimatul complet.
+    </p>
+  </div>
+</section>
+
+<footer>
+  <span class="footer-logo">Sleep Token</span>
+  <div class="footer-links">
+    <a href="https://www.sleep-token.com/" target="_blank">Official Site</a>
+    <a href="https://open.spotify.com/artist/2n2RSaZqBuUUukhbLlpnE6" target="_blank">Spotify</a>
+    <a href="https://www.youtube.com/watch?v=uU5vVT_Cp7c" target="_blank">YouTube</a>
+    <a href="https://www.instagram.com/sleep_token/" target="_blank">Instagram</a>
+  </div>
+  <p class="footer-copy">
+    Site creat cu devoțiune · Sleep Token · Londra, UK · 2016–prezent<br>
+    <span style="opacity:0.35;font-size:0.75rem;">Fan-made — nu este un site oficial</span>
+  </p>
+</footer>
+
+</body>
+</html>
